@@ -1,0 +1,19 @@
+// Niveau 1 : Gare du midi
+WIDTH;10
+HEIGHT;6
+STARTING_GOLD;220
+BASE_HEALTH;20
+GRID_START
+##########
+S...######
+###.######
+###....###
+######...B
+##########
+GRID_END
+WAYPOINT;0;1
+WAYPOINT;3;1
+WAYPOINT;3;3
+WAYPOINT;6;3
+WAYPOINT;6;4
+WAYPOINT;9;4

@@ -1,0 +1,22 @@
+// Niveau 2 : Porte de Namur
+WIDTH;10
+HEIGHT;7
+STARTING_GOLD;260
+BASE_HEALTH;15
+GRID_START
+X########X
+S..#######
+##....####
+#####.####
+##....###X
+##.#######
+##.......B
+GRID_END
+WAYPOINT;0;1
+WAYPOINT;2;1
+WAYPOINT;2;3
+WAYPOINT;5;3
+WAYPOINT;5;5
+WAYPOINT;2;5
+WAYPOINT;2;6
+WAYPOINT;9;6

@@ -1,0 +1,5 @@
+// Catalogue des types de tours : Id;Nom;BuildCost;BaseRange;BaseDamage;BaseCooldownSeconds;ProjectileSpeed;MaximumLevel;BaseUpgradeCost;DefaultTargetingType;EffectType
+archer;Tour Archère;80;3.0;22;0.7;13.0;3;65;Nearest;None
+frost;Tour de Givre;100;2.7;12;1.1;11.0;3;80;First;Slow:0.5:2.5
+poison;Tour Alchimique;120;2.8;10;1.2;11.0;3;95;First;Poison:10:3.0
+cannon;Tour Canon;150;3.6;70;2.0;9.5;3;120;LowestHealth;None
