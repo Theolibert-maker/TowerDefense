@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="TowerDefense.Tests/TowerDefense.Tests.csproj" />
+  <Project Path="TowerDefense/TowerDefense.csproj" />
+</Solution>
