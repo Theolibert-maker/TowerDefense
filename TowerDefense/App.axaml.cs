@@ -50,12 +50,12 @@ public partial class App : Application
         {
             new LevelOptionViewModel(
                 id: "level_1",
-                displayName: "Niveau 1 - La Vallée Verdoyante",
+                displayName: "Niveau 1 - Gare du midi",
                 mapFilePath: Path.Combine(dataDirectory, "Maps", "level_1.txt"),
                 wavesFilePath: Path.Combine(dataDirectory, "Waves", "level_1_waves.txt")),
             new LevelOptionViewModel(
                 id: "level_2",
-                displayName: "Niveau 2 - Les Méandres de Pierre",
+                displayName: "Niveau 2 - Porte de Namur",
                 mapFilePath: Path.Combine(dataDirectory, "Maps", "level_2.txt"),
                 wavesFilePath: Path.Combine(dataDirectory, "Waves", "level_2_waves.txt"))
         };

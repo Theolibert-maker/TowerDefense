@@ -28,12 +28,12 @@ public class ViewModelTests
         {
             new LevelOptionViewModel(
                 "level_1",
-                "Niveau 1 - La Vallée Verdoyante",
+                "Niveau 1 - Gare du midi",
                 GetDataFilePath("Maps", "level_1.txt"),
                 GetDataFilePath("Waves", "level_1_waves.txt")),
             new LevelOptionViewModel(
                 "level_2",
-                "Niveau 2 - Les Méandres de Pierre",
+                "Niveau 2 - Porte de Namur",
                 GetDataFilePath("Maps", "level_2.txt"),
                 GetDataFilePath("Waves", "level_2_waves.txt"))
         };
