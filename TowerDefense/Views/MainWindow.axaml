@@ -1,0 +1,516 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:TowerDefense.ViewModels"
+        xmlns:persist="using:TowerDefense.Model.Persistence"
+        x:Class="TowerDefense.Views.MainWindow"
+        x:Name="RootWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Tower Defense - Projet POO C# &amp; Avalonia"
+        Width="1220"
+        Height="780"
+        MinWidth="1060"
+        MinHeight="680"
+        Background="#0F172A"
+        Foreground="#F8FAFC"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="14">
+
+        <Border Grid.Row="0"
+                Background="#1E293B"
+                BorderBrush="#334155"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="12,10"
+                Margin="0,0,0,10">
+            <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                    <TextBlock Text="Joueur :" VerticalAlignment="Center" Foreground="#94A3B8" FontWeight="SemiBold"/>
+                    <TextBox Text="{Binding PlayerName}"
+                             Width="125"
+                             Background="#0F172A"
+                             Foreground="#F8FAFC"
+                             BorderBrush="#475569"/>
+
+                    <TextBlock Text="Niveau :" VerticalAlignment="Center" Foreground="#94A3B8" FontWeight="SemiBold" Margin="6,0,0,0"/>
+                    <ComboBox ItemsSource="{Binding AvailableLevels}"
+                              SelectedItem="{Binding SelectedLevel}"
+                              Width="220"
+                              Background="#0F172A"
+                              Foreground="#F8FAFC"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            Spacing="14"
+                            VerticalAlignment="Center">
+                    <Border Background="#0F172A" CornerRadius="6" Padding="10,6" BorderBrush="#F59E0B" BorderThickness="1">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock Text="Or :" Foreground="#FCD34D" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding Gold}" Foreground="#FDE68A" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="#0F172A" CornerRadius="6" Padding="10,6" BorderBrush="#EF4444" BorderThickness="1">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock Text="Base :" Foreground="#FCA5A5" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding BaseHealthText}" Foreground="#FECACA" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="#0F172A" CornerRadius="6" Padding="10,6" BorderBrush="#38BDF8" BorderThickness="1">
+                        <TextBlock Text="{Binding CurrentWaveText}" Foreground="#BAE6FD" FontWeight="Bold"/>
+                    </Border>
+
+                    <Border Background="#0F172A" CornerRadius="6" Padding="10,6" BorderBrush="#A855F7" BorderThickness="1">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock Text="Score :" Foreground="#D8B4FE" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding Score}" Foreground="#F3E8FF" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <Button Content="{Binding StartWaveButtonText}"
+                            Command="{Binding StartNextWaveCommand}"
+                            Background="#16A34A"
+                            Foreground="White"
+                            FontWeight="Bold"
+                            Padding="12,7"/>
+
+                    <Button Content="{Binding PauseButtonText}"
+                            Command="{Binding TogglePauseCommand}"
+                            Background="#334155"
+                            Foreground="White"
+                            Padding="10,7"/>
+
+                    <Button Content="{Binding SpeedButtonText}"
+                            Command="{Binding ToggleGameSpeedCommand}"
+                            Background="#334155"
+                            Foreground="White"
+                            Padding="10,7"/>
+
+                    <Button Content="Recommencer"
+                            Command="{Binding RestartLevelCommand}"
+                            Background="#B91C1C"
+                            Foreground="White"
+                            Padding="10,7"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,360">
+
+            <Border Grid.Column="0"
+                    Background="#1E293B"
+                    BorderBrush="#334155"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="12"
+                    Margin="0,0,12,0">
+                <Grid RowDefinitions="Auto,*">
+                    <TextBlock Grid.Row="0"
+                               Text="{Binding StatusText}"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               Foreground="#E2E8F0"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,10"/>
+
+                    <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                        <Border Width="{Binding BoardPixelWidth}"
+                                Height="{Binding BoardPixelHeight}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                BorderBrush="#475569"
+                                BorderThickness="2"
+                                CornerRadius="4"
+                                ClipToBounds="True">
+                            <Grid>
+
+                                <ItemsControl ItemsSource="{Binding Cells}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <UniformGrid Columns="{Binding MapWidth}" Rows="{Binding MapHeight}"/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:MapCellViewModel">
+                                            <Button Command="{Binding #RootWindow.((vm:MainWindowViewModel)DataContext).SelectCellCommand}"
+                                                    CommandParameter="{Binding}"
+                                                    Background="{Binding TileBackgroundHex}"
+                                                    BorderBrush="{Binding TileBorderHex}"
+                                                    BorderThickness="{Binding BorderThicknessValue}"
+                                                    Padding="0"
+                                                    Margin="0"
+                                                    CornerRadius="0"
+                                                    HorizontalAlignment="Stretch"
+                                                    VerticalAlignment="Stretch"
+                                                    HorizontalContentAlignment="Center"
+                                                    VerticalContentAlignment="Center">
+                                                <TextBlock Text="{Binding CellMarker}"
+                                                           FontSize="10"
+                                                           FontWeight="Bold"
+                                                           Foreground="#F8FAFC"
+                                                           Opacity="0.85"/>
+                                            </Button>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <ItemsControl ItemsSource="{Binding ActiveTowers}" IsHitTestVisible="False">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <Canvas/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.Styles>
+                                        <Style Selector="ContentPresenter" x:DataType="vm:TowerVisualViewModel">
+                                            <Setter Property="Canvas.Left" Value="{Binding RangeTopLeftX}"/>
+                                            <Setter Property="Canvas.Top" Value="{Binding RangeTopLeftY}"/>
+                                        </Style>
+                                    </ItemsControl.Styles>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:TowerVisualViewModel">
+                                            <Ellipse Width="{Binding RangeDiameterPixels}"
+                                                     Height="{Binding RangeDiameterPixels}"
+                                                     IsVisible="{Binding IsSelected}"
+                                                     Fill="#22FACC15"
+                                                     Stroke="#FACC15"
+                                                     StrokeThickness="1.5"/>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <ItemsControl ItemsSource="{Binding ActiveTowers}" IsHitTestVisible="False">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <Canvas/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.Styles>
+                                        <Style Selector="ContentPresenter" x:DataType="vm:TowerVisualViewModel">
+                                            <Setter Property="Canvas.Left" Value="{Binding TopLeftPixelX}"/>
+                                            <Setter Property="Canvas.Top" Value="{Binding TopLeftPixelY}"/>
+                                        </Style>
+                                    </ItemsControl.Styles>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:TowerVisualViewModel">
+                                            <Grid Width="{Binding DiameterPixels}" Height="{Binding DiameterPixels}">
+                                                <Ellipse Fill="{Binding FillColorHex}"
+                                                         Stroke="#F8FAFC"
+                                                         StrokeThickness="2"/>
+                                                <Border Background="#0F172A"
+                                                        CornerRadius="4"
+                                                        Padding="3,1"
+                                                        HorizontalAlignment="Center"
+                                                        VerticalAlignment="Bottom"
+                                                        Margin="0,0,0,-4">
+                                                    <TextBlock Text="{Binding LevelBadge}"
+                                                               FontSize="9"
+                                                               FontWeight="Bold"
+                                                               Foreground="#FACC15"/>
+                                                </Border>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <ItemsControl ItemsSource="{Binding ActiveEnemies}" IsHitTestVisible="False">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <Canvas/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.Styles>
+                                        <Style Selector="ContentPresenter" x:DataType="vm:EnemyViewModel">
+                                            <Setter Property="Canvas.Left" Value="{Binding PixelX}"/>
+                                            <Setter Property="Canvas.Top" Value="{Binding PixelY}"/>
+                                        </Style>
+                                    </ItemsControl.Styles>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:EnemyViewModel">
+                                            <StackPanel Spacing="2" HorizontalAlignment="Center">
+                                                <Border Width="{Binding HealthBarMaxWidth}"
+                                                        Height="5"
+                                                        Background="#0F172A"
+                                                        CornerRadius="2"
+                                                        HorizontalAlignment="Center">
+                                                    <Border Width="{Binding HealthBarWidth}"
+                                                            Height="5"
+                                                            Background="#22C55E"
+                                                            CornerRadius="2"
+                                                            HorizontalAlignment="Left"/>
+                                                </Border>
+
+                                                <Grid Width="{Binding DiameterPixels}"
+                                                      Height="{Binding DiameterPixels}"
+                                                      HorizontalAlignment="Center">
+                                                    <Ellipse Fill="{Binding FillColorHex}"
+                                                             Stroke="#0F172A"
+                                                             StrokeThickness="1.5"/>
+                                                    <TextBlock Text="{Binding ShortLabel}"
+                                                               FontSize="11"
+                                                               FontWeight="Bold"
+                                                               Foreground="#0F172A"
+                                                               HorizontalAlignment="Center"
+                                                               VerticalAlignment="Center"/>
+                                                </Grid>
+
+                                                <TextBlock Text="{Binding StatusBadge}"
+                                                           FontSize="9"
+                                                           FontWeight="Bold"
+                                                           Foreground="#38BDF8"
+                                                           HorizontalAlignment="Center"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <ItemsControl ItemsSource="{Binding ActiveProjectiles}" IsHitTestVisible="False">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <Canvas/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.Styles>
+                                        <Style Selector="ContentPresenter" x:DataType="vm:ProjectileViewModel">
+                                            <Setter Property="Canvas.Left" Value="{Binding PixelX}"/>
+                                            <Setter Property="Canvas.Top" Value="{Binding PixelY}"/>
+                                        </Style>
+                                    </ItemsControl.Styles>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:ProjectileViewModel">
+                                            <Ellipse Width="{Binding Diameter}"
+                                                     Height="{Binding Diameter}"
+                                                     Fill="#FACC15"
+                                                     Stroke="#78350F"
+                                                     StrokeThickness="1"/>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <Border IsVisible="{Binding IsGameOver}"
+                                        Background="#CC0F172A"
+                                        Padding="24">
+                                    <StackPanel HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                Spacing="14">
+                                        <TextBlock Text="VICTOIRE !"
+                                                   IsVisible="{Binding IsVictory}"
+                                                   FontSize="32"
+                                                   FontWeight="Bold"
+                                                   Foreground="#4ADE80"
+                                                   HorizontalAlignment="Center"/>
+
+                                        <TextBlock Text="DÉFAITE !"
+                                                   IsVisible="{Binding IsDefeat}"
+                                                   FontSize="32"
+                                                   FontWeight="Bold"
+                                                   Foreground="#F87171"
+                                                   HorizontalAlignment="Center"/>
+
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6">
+                                            <TextBlock Text="Score final :" FontSize="18" Foreground="#E2E8F0"/>
+                                            <TextBlock Text="{Binding Score}" FontSize="18" FontWeight="Bold" Foreground="#FACC15"/>
+                                            <TextBlock Text="pts" FontSize="18" Foreground="#E2E8F0"/>
+                                        </StackPanel>
+
+                                        <Button Content="Rejouer ce niveau"
+                                                Command="{Binding RestartLevelCommand}"
+                                                Background="#2563EB"
+                                                Foreground="White"
+                                                FontWeight="Bold"
+                                                Padding="16,8"
+                                                HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+
+                            </Grid>
+                        </Border>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel Spacing="10">
+
+                    <Border Background="#1E293B"
+                            BorderBrush="#334155"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Padding="12">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="CONSTRUCTION DE TOURS"
+                                       FontSize="13"
+                                       FontWeight="Bold"
+                                       Foreground="#94A3B8"/>
+
+                            <ItemsControl ItemsSource="{Binding TowerCatalog}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:TowerCatalogItemViewModel">
+                                        <Button Command="{Binding #RootWindow.((vm:MainWindowViewModel)DataContext).SelectCatalogTowerCommand}"
+                                                CommandParameter="{Binding}"
+                                                Background="#0F172A"
+                                                BorderBrush="{Binding CardBorderHex}"
+                                                BorderThickness="2"
+                                                Opacity="{Binding CardOpacity}"
+                                                CornerRadius="6"
+                                                Padding="10,8"
+                                                Margin="0,0,0,6"
+                                                HorizontalAlignment="Stretch"
+                                                HorizontalContentAlignment="Stretch">
+                                            <Grid ColumnDefinitions="Auto,*,Auto">
+                                                <Ellipse Grid.Column="0"
+                                                         Width="16"
+                                                         Height="16"
+                                                         Fill="{Binding AccentColorHex}"
+                                                         VerticalAlignment="Center"
+                                                         Margin="0,0,10,0"/>
+
+                                                <StackPanel Grid.Column="1" Spacing="2">
+                                                    <TextBlock Text="{Binding Name}"
+                                                               FontWeight="Bold"
+                                                               Foreground="#F8FAFC"/>
+                                                    <TextBlock Text="{Binding StatsSummary}"
+                                                               FontSize="11"
+                                                               Foreground="#94A3B8"/>
+                                                    <TextBlock Text="{Binding EffectLabel}"
+                                                               FontSize="11"
+                                                               Foreground="#38BDF8"/>
+                                                </StackPanel>
+
+                                                <TextBlock Grid.Column="2"
+                                                           Text="{Binding CostLabel}"
+                                                           FontWeight="Bold"
+                                                           Foreground="#FACC15"
+                                                           VerticalAlignment="Center"
+                                                           Margin="8,0,0,0"/>
+                                            </Grid>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="#1E293B"
+                            BorderBrush="#334155"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Padding="12">
+                        <StackPanel Spacing="8">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Grid.Column="0"
+                                           Text="GESTION DE LA TOUR"
+                                           FontSize="13"
+                                           FontWeight="Bold"
+                                           Foreground="#94A3B8"/>
+                                <TextBlock Grid.Column="1"
+                                           Text="{Binding SelectedCellSummary}"
+                                           FontSize="11"
+                                           Foreground="#64748B"/>
+                            </Grid>
+
+                            <TextBlock Text="{Binding SelectedTowerTitle}"
+                                       FontSize="15"
+                                       FontWeight="Bold"
+                                       Foreground="#F8FAFC"/>
+
+                            <TextBlock Text="{Binding SelectedTowerStatsText}"
+                                       FontSize="12"
+                                       Foreground="#CBD5E1"
+                                       TextWrapping="Wrap"/>
+
+                            <StackPanel IsVisible="{Binding HasSelectedTower}" Spacing="8" Margin="0,4,0,0">
+                                <TextBlock Text="Stratégie de ciblage :"
+                                           FontSize="12"
+                                           Foreground="#94A3B8"/>
+                                <ComboBox ItemsSource="{Binding AvailableTargetingStrategies}"
+                                          SelectedItem="{Binding SelectedTargetingStrategyName}"
+                                          HorizontalAlignment="Stretch"
+                                          Background="#0F172A"
+                                          Foreground="#F8FAFC"/>
+
+                                <Grid ColumnDefinitions="*,*" Margin="0,4,0,0">
+                                    <Button Grid.Column="0"
+                                            Content="{Binding SelectedTowerUpgradeText}"
+                                            Command="{Binding UpgradeSelectedTowerCommand}"
+                                            Background="#2563EB"
+                                            Foreground="White"
+                                            FontWeight="SemiBold"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Center"
+                                            Margin="0,0,4,0"
+                                            Padding="8,7"/>
+
+                                    <Button Grid.Column="1"
+                                            Content="{Binding SelectedTowerSellText}"
+                                            Command="{Binding SellSelectedTowerCommand}"
+                                            Background="#D97706"
+                                            Foreground="White"
+                                            FontWeight="SemiBold"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Center"
+                                            Margin="4,0,0,0"
+                                            Padding="8,7"/>
+                                </Grid>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="#1E293B"
+                            BorderBrush="#334155"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Padding="12">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="MEILLEURS SCORES"
+                                       FontSize="13"
+                                       FontWeight="Bold"
+                                       Foreground="#94A3B8"/>
+
+                            <ItemsControl ItemsSource="{Binding HighScores}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="persist:HighScoreEntry">
+                                        <Grid ColumnDefinitions="*,Auto" Margin="0,2">
+                                            <TextBlock Grid.Column="0"
+                                                       Text="{Binding PlayerName}"
+                                                       Foreground="#E2E8F0"
+                                                       FontSize="12"/>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                                                <TextBlock Text="{Binding Score}"
+                                                           Foreground="#FACC15"
+                                                           FontWeight="Bold"
+                                                           FontSize="12"/>
+                                                <TextBlock Text="pts"
+                                                           Foreground="#94A3B8"
+                                                           FontSize="12"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <Border Grid.Row="2"
+                Background="#1E293B"
+                BorderBrush="#334155"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="10,6"
+                Margin="0,10,0,0">
+            <TextBlock Text="{Binding FeedbackMessage}"
+                       FontSize="12"
+                       Foreground="#38BDF8"/>
+        </Border>
+
+    </Grid>
+</Window>
