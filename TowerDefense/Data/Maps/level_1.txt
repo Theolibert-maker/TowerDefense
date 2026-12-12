@@ -1,8 +1,8 @@
 // Niveau 1 : Gare du midi
 WIDTH;10
 HEIGHT;6
-STARTING_GOLD;220
-BASE_HEALTH;20
+STARTING_GOLD;180
+BASE_HEALTH;12
 GRID_START
 ##########
 S...######

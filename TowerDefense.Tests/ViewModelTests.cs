@@ -63,8 +63,8 @@ public class ViewModelTests
             Assert.Equal(4, viewModel.TowerCatalog.Count);
             Assert.NotNull(viewModel.SelectedCatalogTower);
             Assert.Equal("archer", viewModel.SelectedCatalogTower!.Id);
-            Assert.Equal(220, viewModel.Gold);
-            Assert.Equal(20, viewModel.BaseHealth);
+            Assert.Equal(180, viewModel.Gold);
+            Assert.Equal(12, viewModel.BaseHealth);
             Assert.True(viewModel.StartNextWaveCommand.CanExecute(null));
         }
         finally
@@ -95,7 +95,7 @@ public class ViewModelTests
             Assert.Single(viewModel.ActiveTowers);
             Assert.True(buildableCell.HasTower);
             Assert.True(viewModel.HasSelectedTower);
-            Assert.Equal(120, viewModel.Gold);
+            Assert.Equal(80, viewModel.Gold);
 
             viewModel.SelectedTargetingStrategyName = "Moins de PV";
             Assert.Equal("Moins de PV", viewModel.SelectedTower!.Model.TargetingStrategyName);
@@ -103,14 +103,14 @@ public class ViewModelTests
             Assert.True(viewModel.UpgradeSelectedTowerCommand.CanExecute(null));
             viewModel.UpgradeSelectedTowerCommand.Execute(null);
             Assert.Equal(2, viewModel.SelectedTower.Level);
-            Assert.Equal(40, viewModel.Gold);
+            Assert.Equal(0, viewModel.Gold);
 
             Assert.True(viewModel.SellSelectedTowerCommand.CanExecute(null));
             viewModel.SellSelectedTowerCommand.Execute(null);
             Assert.Empty(viewModel.ActiveTowers);
             Assert.False(viewModel.HasSelectedTower);
             Assert.False(buildableCell.HasTower);
-            Assert.Equal(166, viewModel.Gold);
+            Assert.Equal(126, viewModel.Gold);
         }
         finally
         {
@@ -153,7 +153,7 @@ public class ViewModelTests
             Assert.Equal(70, viewModel.Cells.Count);
             Assert.Empty(viewModel.ActiveTowers);
             Assert.Empty(viewModel.ActiveEnemies);
-            Assert.Equal(260, viewModel.Gold);
+            Assert.Equal(210, viewModel.Gold);
         }
         finally
         {

@@ -1,16 +1,21 @@
 // Vagues du Niveau 1
 WAVE;1
-SPAWN;goblin;5;1.1;0.0
+SPAWN;goblin;5;0.94;0.0
 
 WAVE;2
-SPAWN;goblin;4;0.9;0.0
-SPAWN;soldat;3;1.4;1.5
+SPAWN;goblin;4;0.77;0.0
+SPAWN;soldat;3;1.19;1.5
 
 WAVE;3
-SPAWN;soldat;5;1.2;0.0
-SPAWN;ogre;2;2.2;2.0
+SPAWN;soldat;5;1.02;0.0
+SPAWN;ogre;2;1.87;2.0
 
 WAVE;4
-SPAWN;goblin;6;0.7;0.0
-SPAWN;ogre;2;2.0;1.5
-SPAWN;dragon;1;1.0;2.5
+SPAWN;goblin;6;0.59;0.0
+SPAWN;ogre;2;1.70;1.5
+SPAWN;dragon;1;0.85;2.5
+
+WAVE;5
+SPAWN;soldat;5;0.85;0.0
+SPAWN;ogre;3;1.6;1.5
+SPAWN;dragon;2;2.5;3.0

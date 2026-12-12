@@ -59,8 +59,8 @@ public class PersistenceTests
         GameMap level1 = mapLoader.LoadMap(GetDataFilePath("Maps", "level_1.txt"));
         Assert.Equal(10, level1.Width);
         Assert.Equal(6, level1.Height);
-        Assert.Equal(220, level1.StartingGold);
-        Assert.Equal(20, level1.InitialBaseHealth);
+        Assert.Equal(180, level1.StartingGold);
+        Assert.Equal(12, level1.InitialBaseHealth);
         Assert.Equal(CellType.Spawn, level1.GetCell(0, 1).Type);
         Assert.Equal(CellType.Base, level1.GetCell(9, 4).Type);
         Assert.True(level1.CanBuildAt(new GridPosition(1, 0)));
@@ -87,7 +87,7 @@ public class PersistenceTests
         GameMap level1Map = mapLoader.LoadMap(GetDataFilePath("Maps", "level_1.txt"));
         IReadOnlyList<Wave> level1Waves = waveLoader.LoadWaves(GetDataFilePath("Waves", "level_1_waves.txt"));
 
-        Assert.Equal(4, level1Waves.Count);
+        Assert.Equal(5, level1Waves.Count);
 
         GameSession session = new GameSession(level1Map, enemyFactory, towerFactory, level1Waves);
         Assert.True(session.TryBuildTower(new GridPosition(2, 0), "archer"));
