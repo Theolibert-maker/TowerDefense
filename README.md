@@ -4,7 +4,7 @@ Jeu de Tower Defense en C# avec Avalonia UI, réalisé en binôme (23032MatthysR
 
 Le joueur défend sa base contre des vagues d'ennemis en construisant, améliorant et revendant des tours. La logique du jeu est séparée de l'interface (MVVM) et testée avec xUnit.
 
-📄 **Le rapport du projet se trouve dans [Rapport.md](Rapport.md).**
+ **Le rapport du projet se trouve dans [Rapport.md](Rapport.md).**
 
 ## Fonctionnalités
 
