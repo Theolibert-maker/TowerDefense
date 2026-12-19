@@ -450,6 +450,16 @@ Le jeu est ouvert à l'ajout de contenu, et fermé à la modification de ses cla
 
 **Justification :** les classes centrales, déjà testées, n'ont pas à être retestées pour chaque ajout. Seule la fabrique doit apprendre le nouveau mot-clé de fichier qui désigne un nouvel effet ou une nouvelle stratégie.
 
+Substitution de Liskov (L)
+
+Chaque implémentation d'une interface peut remplacer le type attendu sans casser le comportement de la classe qui l'utilise :
+
+- les implémentations de ITargetingStrategy respectent le même contrat pour choisir une cible à portée ou signaler l'absence de cible ;
+- un comportement simple (DirectProjectileAttack) et un comportement décoré (SlowingAttackDecorator) sont interchangeables derrière IAttackBehavior, chaque décorateur déléguant l'attaque enveloppée avant d'ajouter son effet ;
+- les implémentations de IHighScoreRepository et des loaders (IMapLoader, IWaveLoader, IBlueprintLoader) sont interchangeables tant qu'elles respectent leur contrat, ce qui permet par exemple de passer un faux dépôt de scores en mémoire dans WaveAndSessionTests.
+
+Justification : Tower et GameSession n'ont pas à vérifier le type concret des objets injectés pour fonctionner correctement (TargetingStrategies_ShouldSelectExpectedEnemyWithinRange, DecoratedAttackBehavior_ShouldApplyDirectDamageSlowAndPoisonOnImpact).
+
 ### Ségrégation des interfaces (I)
 
 Les entités exposent de petites interfaces selon leur rôle : `IMovable` (ennemis et projectiles), `IDamageable` (ennemis), `IAttacker` (tours) et `ITower`. La carte ne manipule que `ITower`, qui ne donne accès qu'aux informations utiles à la carte et à l'affichage.
